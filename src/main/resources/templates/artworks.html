@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="container mx-auto">
+    <h1 class="text-center">Danh sách tác phẩm</h1>
+    <div class="mx-auto my-3 d-flex justify-content-between align-items-center">
+        <form th:action="@{/artworks(page=${currentPage}, title=${title}, category=${category})}" method="get"
+              class="d-flex">
+            <input th:value="${title}" type="text" name="title" class="form-control mr-3"
+                   placeholder="Tìm kiếm theo tiêu đề">
+            <select name="category" class="form-control">
+                <option value="">Lọc theo danh mục</option>
+                <option th:selected="${category == c.id}" th:each="c : ${categories}" th:text="${c.name}"
+                        th:value="${c.id}"></option>
+            </select>
+            <button type="submit" class="ml-3 btn btn-primary">Tìm kiếm</button>
+        </form>
+        <a th:href="@{/add-artwork}" class="btn btn-primary">Thêm tác phẩm</a>
+    </div>
+    <table class="mx-auto table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tiêu đề</th>
+            <th>Tác giả</th>
+            <th>Giá</th>
+            <th>Ngày phát hành</th>
+            <th>Danh mục</th>
+            <th>Ảnh bìa</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="artwork : ${artworks}">
+            <td th:text="${artwork.id}"></td>
+            <td th:text="${artwork.title}"></td>
+            <td th:text="${artwork.artist}"></td>
+            <td th:text="${artwork.price}"></td>
+            <td th:text="${artwork.releaseDate}"></td>
+            <td th:text="${artwork.category.name}"></td>
+            <td>
+                <img th:src="${artwork.coverImage}" style="width: 100px; height: 100px" alt="Ảnh bìa">
+            </td>
+            <td th:text="${artwork.status ? 'Còn hàng' : 'Hết hàng'}"></td>
+            <td>
+                <a th:href="@{/delete-artwork(id=${artwork.id})}"
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa không?')">Xoá</a>
+                <a th:href="@{/add-artwork(id=${artwork.id})}">Sửa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="d-flex align-items-center">
+        <a th:href="@{/artworks(page=${currentPage == 1 ? 1 : currentPage - 1}, title=${title}, category=${category})}">Trang
+            trước</a>
+        <a th:href="@{/artworks(page=${currentPage == totalPages ? totalPages : currentPage + 1}, title=${title}, category=${category})}">Trang
+            sau</a>
+    </div>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

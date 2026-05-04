@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="container mx-auto">
+    <h1>Thêm tác phẩm</h1>
+    <form th:action="@{/add-artwork(id=${artwork.id})}" method="post" enctype="multipart/form-data"
+          th:object="${artwork}">
+        <div class="form-group">
+            <label for="title">Tiêu đề</label>
+            <input type="text" id="title" class="form-control" th:field="*{title}">
+            <p th:if="${#fields.hasErrors('title')}" th:text="*{title}" class="text-danger"></p>
+        </div>
+        <div class="form-group">
+            <label for="author">Tác giả</label>
+            <input type="text" id="author" class="form-control" th:field="*{artist}">
+            <p th:if="${#fields.hasErrors('artist')}" th:errors="*{artist}" class="text-danger"></p>
+        </div>
+        <div class="form-group">
+            <label for="price">Giá</label>
+            <input type="number" id="price" class="form-control" th:field="*{price}">
+        </div>
+        <div class="form-group">
+            <label for="releaseDate">Ngày phát hành</label>
+            <input type="date" id="releaseDate" class="form-control" th:field="*{releaseDate}">
+            <p th:id="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}" class="text-danger"></p>
+        </div>
+        <div class="form-group">
+            <label for="category">Danh mục</label>
+            <select id="category" class="form-control" th:field="*{category}">
+                <option value="">Chọn danh mục</option>
+                <option th:each="category : ${categories}" th:value="${category.id}"
+                        th:text="${category.name}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="image">Ảnh bìa</label>
+            <input type="file" id="image" class="form-control-file" th:field="*{coverImage}">
+        </div>
+        <div class="form-group">
+            <label for="status">Trạng thái</label>
+            <select id="status" class="form-control" th:field="*{status}">
+                <option value="">Chọn trạng thái</option>
+                <option value="true">Còn hàng</option>
+                <option value="false">Hết hàng</option>
+            </select>
+        </div>
+        <div class="my-3 d-flex justify-content-end">
+            <a th:href="@{/artworks}" class="btn btn-secondary mr-3">Quay lại</a>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+    </form>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
